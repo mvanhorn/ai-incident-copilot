@@ -12,4 +12,3 @@ final class IncidentAnalyzer {
         return ['incident'=>$incident,'deployment'=>$deployment,'metrics'=>$metrics,'runbook'=>$runbook,'analysis'=>$analysis,'generated_at'=>gmdate('c')];
     }
 }
-

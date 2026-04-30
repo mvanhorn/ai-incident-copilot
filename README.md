@@ -1,5 +1,13 @@
 # AI Incident Copilot
 
+![PHP](https://img.shields.io/badge/PHP-8.3-777BB4?style=flat&logo=php&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-Frontend-3178C6?style=flat&logo=typescript&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-Compatible-412991?style=flat&logo=openai&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-000000?style=flat)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)
+![CI](https://img.shields.io/badge/GitHub%20Actions-CI-2088FF?style=flat&logo=githubactions&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat)
+
 AI Incident Copilot is a production-inspired incident investigation platform for engineering teams. It analyzes logs, deployments, metrics and runbooks, then generates a focused root-cause hypothesis, evidence trail, recommended actions and a post-incident report.
 
 > Production incidents are expensive because engineers waste time jumping between logs, dashboards, deployments and documentation. AI Incident Copilot brings those signals together and helps teams investigate faster.
@@ -11,6 +19,24 @@ AI Incident Copilot is a production-inspired incident investigation platform for
 When production breaks, teams usually check many systems manually: application logs, deployment history, failed jobs, error traces, health checks, Grafana-style metrics, runbooks and recent configuration changes.
 
 This project demonstrates how an AI assistant can reduce investigation time by correlating those signals and explaining what most likely happened.
+
+## Quick Demo
+
+```bash
+git clone https://github.com/mayur-champaneria/ai-incident-copilot.git
+cd ai-incident-copilot
+cp .env.example .env
+docker compose up -d
+```
+
+Open:
+
+```text
+Frontend: http://localhost:4200
+Backend:  http://localhost:8080/api/health
+```
+
+No AI key is required for the demo because the fallback analyzer returns deterministic root-cause analysis. Add OpenAI or Ollama when you want live LLM reasoning.
 
 ## Key Features
 
@@ -161,6 +187,13 @@ ai-incident-copilot/
 ├── docker-compose.yml
 └── README.md
 ```
+
+## Community
+
+- Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md)
+- Security notes: see [SECURITY.md](SECURITY.md)
+- Launch/share templates: see [docs/LAUNCH.md](docs/LAUNCH.md)
+- Good first issues are available in the GitHub issue tracker
 
 ## What this demonstrates
 
