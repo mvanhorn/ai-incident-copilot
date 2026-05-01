@@ -38,6 +38,17 @@ Backend:  http://localhost:8080/api/health
 
 No AI key is required for the demo because the fallback analyzer returns deterministic root-cause analysis. Add OpenAI or Ollama when you want live LLM reasoning.
 
+### Inspecting service health
+
+`docker-compose.yml` defines a `healthcheck` for backend, frontend, and mysql. Inspect with:
+
+```bash
+docker compose ps          # shows STATUS column with healthy/unhealthy/starting
+docker inspect --format '{{.State.Health.Status}}' "$(docker compose ps -q backend)"
+```
+
+The backend probe calls `/api/health`, the frontend probe pings `:4200`, and the mysql probe runs `mysqladmin ping`. Each gets a `start_period` long enough for first-time setup (frontend covers `npm install`).
+
 ## Key Features
 
 - Modern incident dashboard with severity, status, service health and AI confidence
